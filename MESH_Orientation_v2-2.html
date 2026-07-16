@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MESH Counselor Orientation — Teen Adventure Weekend 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap');
+
+  :root {
+    --forest: #1D4E3A;
+    --forest-mid: #2E7D5A;
+    --forest-light: #D6F0E5;
+    --ember: #D85A30;
+    --ember-light: #FAECE7;
+    --gold: #BA7517;
+    --gold-light: #FDF0D8;
+    --sky: #0C447C;
+    --sky-light: #E6F1FB;
+    --plum: #3C3489;
+    --plum-light: #EEEDFE;
+    --stone: #F5F4EF;
+    --stone-mid: #E8E6E0;
+    --ink: #1A1A1A;
+    --ink-mid: #444441;
+    --ink-light: #888880;
+    --white: #FFFFFF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--stone);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── NAV BAR ── */
+  .nav {
+    background: var(--forest);
+    padding: .75rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,.25);
+  }
+  .nav-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--white);
+    letter-spacing: .01em;
+  }
+  .nav-sub {
+    font-size: 12px;
+    color: #A8D5C2;
+    margin-top: 1px;
+  }
+  .nav-tabs {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .nav-tab {
+    padding: 6px 14px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: rgba(255,255,255,.12);
+    color: rgba(255,255,255,.8);
+    transition: all .15s;
+  }
+  .nav-tab:hover { background: rgba(255,255,255,.2); color: var(--white); }
+  .nav-tab.active { background: var(--white); color: var(--forest); }
+
+  /* ── PAGES ── */
+  .page { display: none; padding: 2rem; max-width: 960px; margin: 0 auto; }
+  .page.active { display: block; }
+
+  /* ── SHARED ELEMENTS ── */
+  .page-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px;
+    color: var(--forest);
+    margin-bottom: 6px;
+  }
+  .page-sub {
+    font-size: 14px;
+    color: var(--ink-mid);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--ink);
+    margin: 1.5rem 0 .6rem;
+  }
+  .alert {
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    border: 0.5px solid;
+  }
+  .alert strong { font-weight: 600; }
+  .alert-green { background: var(--forest-light); color: var(--forest); border-color: #5DCAA5; }
+  .alert-amber { background: var(--gold-light); color: var(--gold); border-color: #EF9F27; }
+  .alert-red { background: var(--ember-light); color: var(--ember); border-color: #F0997B; }
+  .alert-blue { background: var(--sky-light); color: var(--sky); border-color: #85B7EB; }
+
+  /* ── GRID HELPERS ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 1rem; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 1rem; }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 1rem 1.125rem;
+    border: 0.5px solid var(--stone-mid);
+  }
+  .card-title { font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+  .card-body { font-size: 13px; color: var(--ink-mid); line-height: 1.6; }
+
+  /* ── MESH CARDS ── */
+  .mesh-card { border-radius: 12px; padding: 1rem 1.125rem; border: 0.5px solid; }
+  .mesh-m { background: var(--forest-light); border-color: #5DCAA5; }
+  .mesh-e { background: var(--plum-light); border-color: #AFA9EC; }
+  .mesh-s { background: var(--gold-light); border-color: #EF9F27; }
+  .mesh-h { background: var(--ember-light); border-color: #F0997B; }
+  .mesh-m .card-title { color: var(--forest); }
+  .mesh-e .card-title { color: var(--plum); }
+  .mesh-s .card-title { color: var(--gold); }
+  .mesh-h .card-title { color: var(--ember); }
+  .mesh-card .card-body { color: var(--ink); }
+
+  /* ── SAY / DONT BOXES ── */
+  .say { background: var(--forest-light); border-left: 4px solid var(--forest-mid); border-radius: 0 8px 8px 0; padding: 10px 14px; font-size: 13px; color: var(--forest); line-height: 1.6; margin: .4rem 0; font-style: italic; }
+  .dont { background: var(--ember-light); border-left: 4px solid var(--ember); border-radius: 0 8px 8px 0; padding: 10px 14px; font-size: 13px; color: var(--ember); line-height: 1.6; margin: .4rem 0; font-style: italic; }
+
+  /* ── SCENARIOS ── */
+  .scenario { background: var(--white); border-radius: 12px; border: 0.5px solid var(--stone-mid); margin-bottom: .75rem; overflow: hidden; }
+  .scenario-hdr { padding: .875rem 1.125rem; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; justify-content: space-between; transition: background .15s; }
+  .scenario-hdr:hover { background: var(--stone); }
+  .scenario-left { display: flex; align-items: flex-start; gap: 10px; flex: 1; }
+  .scenario-title { font-size: 14px; font-weight: 500; color: var(--ink); line-height: 1.4; }
+  .scenario-quote { font-size: 12px; color: var(--ink-mid); margin-top: 3px; font-style: italic; }
+  .stag { font-size: 10px; padding: 3px 9px; border-radius: 20px; border: 0.5px solid; font-weight: 600; white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
+  .stag-red { background: var(--ember-light); color: var(--ember); border-color: #F0997B; }
+  .stag-amber { background: var(--gold-light); color: var(--gold); border-color: #EF9F27; }
+  .stag-blue { background: var(--sky-light); color: var(--sky); border-color: #85B7EB; }
+  .stag-purple { background: var(--plum-light); color: var(--plum); border-color: #AFA9EC; }
+  .stag-green { background: var(--forest-light); color: var(--forest); border-color: #5DCAA5; }
+  .stag-pink { background: #FBEAF0; color: #72243E; border-color: #ED93B1; }
+  .chev { font-size: 12px; color: var(--ink-light); transition: transform .2s; margin-top: 4px; flex-shrink: 0; }
+  .chev.open { transform: rotate(90deg); }
+  .scenario-body { display: none; padding: 0 1.125rem 1rem; border-top: 0.5px solid var(--stone-mid); }
+  .scenario-body.open { display: block; }
+  .step { display: flex; gap: 10px; margin-bottom: .5rem; align-items: flex-start; }
+  .step-num { width: 22px; height: 22px; border-radius: 50%; background: var(--forest); color: var(--white); font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .step-text { font-size: 13px; color: var(--ink); line-height: 1.55; flex: 1; }
+  .escalate-note { background: var(--gold-light); border-radius: 8px; padding: 10px 14px; font-size: 12px; color: var(--gold); line-height: 1.6; margin-top: .75rem; border: 0.5px solid #EF9F27; }
+  .danger-note { background: var(--ember-light); border-radius: 8px; padding: 10px 14px; font-size: 12px; color: var(--ember); line-height: 1.6; margin-top: .75rem; border: 0.5px solid #F0997B; }
+
+  /* ── DECISION TREE ── */
+  .dtree { font-family: 'DM Sans', sans-serif; }
+  .dt-node { border-radius: 10px; padding: .875rem 1rem; margin-bottom: .5rem; }
+  .dt-q { background: var(--forest); color: var(--white); font-size: 15px; font-weight: 600; text-align: center; }
+  .dt-branch { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: .5rem 0; }
+  .dt-yes { background: var(--ember); color: var(--white); font-size: 13px; font-weight: 600; border-radius: 8px; padding: .75rem 1rem; }
+  .dt-no { background: var(--sky); color: var(--white); font-size: 13px; font-weight: 600; border-radius: 8px; padding: .75rem 1rem; }
+  .dt-action { background: var(--white); border: 0.5px solid var(--stone-mid); border-radius: 8px; padding: .75rem 1rem; font-size: 13px; line-height: 1.5; }
+  .dt-action strong { color: var(--ember); }
+  .dt-action.wake { border-left: 4px solid var(--ember); }
+  .dt-action.wait { border-left: 4px solid var(--sky); }
+  .dt-action.monitor { border-left: 4px solid var(--forest); }
+  .dt-connector { text-align: center; font-size: 11px; font-weight: 600; color: var(--ink-light); letter-spacing: .05em; text-transform: uppercase; padding: .25rem 0; }
+
+  /* ── EXPERIENCE INPUT ── */
+  .input-area { background: var(--white); border: 1.5px dashed var(--stone-mid); border-radius: 12px; padding: 1rem; margin-bottom: .75rem; }
+  .input-area textarea { width: 100%; min-height: 80px; border: 0.5px solid var(--stone-mid); border-radius: 8px; padding: .65rem .875rem; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--ink); resize: vertical; background: var(--stone); outline: none; }
+  .input-area textarea:focus { border-color: var(--forest-mid); background: var(--white); }
+  .input-label { font-size: 12px; font-weight: 600; color: var(--forest); margin-bottom: .5rem; }
+  .add-btn { background: var(--forest); color: var(--white); border: none; border-radius: 8px; padding: 7px 16px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; margin-top: .5rem; }
+  .add-btn:hover { background: var(--forest-mid); }
+  .responses { margin-top: 1rem; }
+  .response-item { background: var(--forest-light); border-radius: 8px; padding: .75rem 1rem; font-size: 13px; color: var(--forest); margin-bottom: .5rem; line-height: 1.5; border-left: 3px solid var(--forest-mid); display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .response-del { background: none; border: none; cursor: pointer; color: var(--ink-light); font-size: 15px; flex-shrink: 0; padding: 0; line-height: 1; }
+  .response-del:hover { color: var(--ember); }
+  .prompt-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: .75rem; }
+  .chip { background: var(--stone); border: 0.5px solid var(--stone-mid); border-radius: 20px; padding: 4px 12px; font-size: 12px; color: var(--ink-mid); cursor: pointer; transition: all .15s; }
+  .chip:hover { background: var(--forest-light); color: var(--forest); border-color: #5DCAA5; }
+
+  /* ── WATCH TABLE ── */
+  .watch-table { width: 100%; border-collapse: collapse; border-radius: 12px; overflow: hidden; }
+  .watch-table th { padding: 10px 14px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; text-align: left; }
+  .watch-table td { padding: 9px 14px; font-size: 13px; line-height: 1.5; border-bottom: 0.5px solid var(--stone-mid); vertical-align: top; }
+  .watch-table tr:last-child td { border-bottom: none; }
+  .th-red { background: var(--ember); color: var(--white); }
+  .th-amber { background: var(--gold); color: var(--white); }
+  .th-green { background: var(--forest); color: var(--white); }
+  .td-red { background: #FFF5F3; }
+  .td-amber { background: #FFFBF2; }
+  .td-green { background: #F5FDF9; }
+
+  /* ── TIMER ── */
+  .timer-bar { background: var(--forest); color: var(--white); border-radius: 12px; padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+  .timer-display { font-family: 'DM Serif Display', serif; font-size: 36px; color: var(--white); min-width: 100px; }
+  .timer-display.warn { color: #FFD580; }
+  .timer-display.over { color: #F0997B; }
+  .timer-label { font-size: 12px; color: #A8D5C2; margin-top: 2px; }
+  .timer-btns { display: flex; gap: 8px; }
+  .t-btn { background: rgba(255,255,255,.15); border: none; border-radius: 8px; padding: 8px 16px; font-size: 13px; font-weight: 500; color: var(--white); cursor: pointer; font-family: 'DM Sans', sans-serif; }
+  .t-btn:hover { background: rgba(255,255,255,.25); }
+  .t-btn.active-green { background: #1D9E75; }
+
+  /* ── PRINT BUTTON ── */
+  .print-btn { background: var(--forest); color: var(--white); border: none; border-radius: 8px; padding: 10px 20px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; margin-top: 1rem; }
+  .print-btn:hover { background: var(--forest-mid); }
+
+  @media (max-width: 640px) {
+    .nav { flex-direction: column; gap: 10px; padding: 1rem; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .dt-branch { grid-template-columns: 1fr; }
+    .page { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div>
+    <div class="nav-title">MESH — Teen Adventure Weekend</div>
+    <div class="nav-sub">Counselor Orientation · July 2026</div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('foundation')">Foundation</button>
+    <button class="nav-tab" onclick="showPage('scenarios')">Scenarios</button>
+    <button class="nav-tab" onclick="showPage('say')">What to Say</button>
+    <button class="nav-tab" onclick="showPage('night')">1AM Rule</button>
+    <button class="nav-tab" onclick="showPage('experience')">Your Experience</button>
+    <button class="nav-tab" onclick="showPage('timer')">⏱ Timer</button>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════
+  PAGE 1: FOUNDATION
+════════════════════════════════════════ -->
+<div class="page active" id="page-foundation">
+  <div class="page-title">Your Job at This Camp</div>
+  <div class="page-sub">You are not a therapist. You are a safe, present, trustworthy adult who knows what to do when a teen shares something hard. That's the whole job.</div>
+
+  <div class="alert alert-green"><strong>The research is clear:</strong> Teens confide in camp counselors about divorce, death of loved ones, self-harm, abuse, and depression — often within the first 48 hours. Most counselors say nothing prepared them for it. This session is that preparation.</div>
+
+  <div class="section-label">MESH — what you're watching for</div>
+  <div class="grid-4">
+    <div class="mesh-card mesh-m"><div class="card-title">M — Mental</div><div class="card-body">How they're thinking. Negative self-talk, hopelessness, anxiety spirals. Watch for unusual quiet or withdrawal.</div></div>
+    <div class="mesh-card mesh-e"><div class="card-title">E — Emotional</div><div class="card-body">How they're feeling. Sadness, fear, anger, numbness. Both outsized emotions AND total shutdown are signals.</div></div>
+    <div class="mesh-card mesh-s"><div class="card-title">S — Social</div><div class="card-body">How they connect. Isolation, conflict, inability to join in. Social withdrawal is one of the clearest early warning signs.</div></div>
+    <div class="mesh-card mesh-h"><div class="card-title">H — Health</div><div class="card-body">Physical signals. Not eating, not sleeping, unexplained marks, exhaustion beyond the activity level.</div></div>
+  </div>
+
+  <div class="section-label">Three rules — know these cold</div>
+  <div class="grid-3">
+    <div class="card"><div class="card-title" style="color:var(--forest)">You don't fix it</div><div class="card-body">Your job is to listen and connect them to the right support. The most powerful thing you can do is make them feel heard and not alone.</div></div>
+    <div class="card"><div class="card-title" style="color:var(--ember)">You can't promise secrecy</div><div class="card-body">If a teen says "don't tell anyone," say: <em>"I care about you too much to promise that. If I think you're in danger, I have to get help. But I'll always tell you first what I'm going to do."</em></div></div>
+    <div class="card"><div class="card-title" style="color:var(--sky)">You don't handle it alone</div><div class="card-body">Self-harm, crisis, abuse — go to your <strong>cabin nurse first</strong>. Nurse escalates to APP if needed. APP contacts Camp Lead. Escalating is not failing. It's doing your job.</div></div>
+  </div>
+
+  <div class="section-label">The CALM model — your in-the-moment guide</div>
+  <div class="grid-4">
+    <div class="card"><div class="card-title">Safety</div><div class="card-body">Find a quiet spot. Get them away from an audience first. Physical safety before anything else.</div></div>
+    <div class="card"><div class="card-title">Calm yourself first</div><div class="card-body">Take a breath before responding. Your calm is contagious. Your panic is too. Slow down. Sit at their level.</div></div>
+    <div class="card"><div class="card-title">Empower</div><div class="card-body">Don't rescue. Ask "what has helped you before?" Remind them of their strength. Don't make them helpless by taking over.</div></div>
+    <div class="card"><div class="card-title">Hope</div><div class="card-body">Use their name. Build on the connection. Point toward next steps. Be future-oriented without being dismissive.</div></div>
+  </div>
+
+  <div class="alert alert-amber"><strong>Remember:</strong> Disclosures often happen after dark. Campfire, late-night cabin talk, the walk back from the bathroom. Be present and unhurried in those moments — that's when teens open up.</div>
+
+  <div class="section-label">ACA finding — belonging as prevention</div>
+  <div class="card" style="margin-bottom:1rem"><div class="card-title">Connection protects</div><div class="card-body">The American Camping Association is clear: feeling connected and welcomed is one of the strongest protective factors for teen mental health. The icebreakers at Chickahominy, Sam's welcome, and your presence as a counselor are not just activities — they're prevention. Notice what each teen is like on Friday night. That's your baseline. Changes from that baseline by Saturday afternoon are your signal something may be wrong.</div></div>
+
+  <div class="section-label">The three-role space protocol</div>
+  <div style="background:var(--stone);border-radius:12px;padding:1rem 1.125rem;margin-bottom:.75rem;border:0.5px solid var(--stone-mid)">
+    <p style="font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:.75rem">When a teen needs support, the rest of the group <strong>must give them space</strong>. An audience makes everything harder. Everyone has a role — know yours before it happens.</p>
+    <div class="step"><div class="step-num" style="background:var(--sky)">1</div><div class="step-text"><strong>ONE counselor + cabin nurse</strong> — Stay focused on the teen. Calm, quiet, present. No audience around you.</div></div>
+    <div class="step"><div class="step-num" style="background:var(--gold)">2</div><div class="step-text"><strong>ONE counselor at perimeter</strong> — Hold the boundary. Redirect anyone who drifts close. You are the buffer between the teen and the rest of the group.</div></div>
+    <div class="step"><div class="step-num" style="background:var(--forest)">3</div><div class="step-text"><strong>ALL other counselors + everyone else</strong> — Actively remove yourselves. Don't hover. Don't watch from 10 feet away. Move the group physically away. This is not optional — it's your role.</div></div>
+    <div class="alert alert-amber" style="margin-top:.875rem"><strong>Distraction ideas — ask your group what works, or try these:</strong> Start a group game immediately · Say "hey come help me with something" and move them · Give everyone a task with their hands · Move to a completely different spot · Use humor if appropriate · Start a conversation about something totally unrelated. The goal is full removal from the situation, not polite distance.</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+  PAGE 2: SCENARIOS
+════════════════════════════════════════ -->
+<div class="page" id="page-scenarios">
+  <div class="page-title">Real Scenarios</div>
+  <div class="page-sub">These are the most common things teens disclose at camp. Click each one to see exactly what to do.</div>
+
+  <!-- S1: Divorce -->
+  <div class="scenario">
+    <div class="scenario-hdr" onclick="toggleScenario(this)">
+      <div class="scenario-left">
+        <span class="stag stag-amber">Family</span>
+        <div><div class="scenario-title">"My parents are getting divorced and I can't stop crying"</div><div class="scenario-quote">"I didn't want to ruin the trip but I can't stop thinking about it."</div></div>
+      </div>
+      <span class="chev">▶</span>
+    </div>
+    <div class="scenario-body">
+      <div class="section-label">What's happening</div>
+      <p style="font-size:13px;color:var(--ink-mid);line-height:1.6;margin-bottom:.75rem">They minimized it ("didn't want to ruin the trip") — which means they've been carrying it alone. That's the most important thing here, not the divorce itself.</p>
+      <div class="section-label">What to do</div>
+      <div class="step"><div class="step-num">1</div><div class="step-text">Find a quiet spot. Sit side-by-side, not face-to-face — less confrontational.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Don't ask "why" — ask "can you tell me more about what it's been like?"</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Let them cry. Don't rush to fix it. Sit in the silence with them.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">Check in once a day for the rest of the trip — quietly, not formally.</div></div>
+      <div class="section-label">Say this</div>
+      <div class="say">"I'm really glad you told me. That's a lot to carry by yourself. You don't have to have it all figured out right now. I'm here."</div>
+      <div class="say">"It makes complete sense that you can't stop thinking about it. Something huge just happened."</div>
+      <div class="section-label">Don't say</div>
+      <div class="dont">"It'll be okay." / "At least they told you before the trip." / "Lots of kids go through this." — These minimize. They want to feel heard, not handled.</div>
+      <div class="escalate-note"><strong>Escalate if:</strong> Crying becomes inconsolable and won't stop · Teen expresses hopelessness · Stops eating or engaging entirely</div>
+    </div>
+  </div>
+
+  <!-- S2: Self-harm -->
+  <div class="scenario">
+    <div class="scenario-hdr" onclick="toggleScenario(this)">
+      <div class="scenario-left">
+        <span class="stag stag-red">Self-harm</span>
+        <div><div class="scenario-title">"I used to cut myself but I'm not doing it anymore" — or you notice marks</div><div class="scenario-quote">"I went through a rough patch last year. I don't do it anymore but… yeah."</div></div>
+      </div>
+      <span class="chev">▶</span>
+    </div>
+    <div class="scenario-body">
+      <div class="section-label">What's happening</div>
+      <p style="font-size:13px;color:var(--ink-mid);line-height:1.6;margin-bottom:.75rem">Self-harm is usually a coping mechanism for pain that feels unmanageable — not a suicide attempt. But it requires escalation regardless of whether it's "in the past." Your role is to listen and report — not assess severity.</p>
+      <div class="section-label">What to do</div>
+      <div class="step"><div class="step-num">1</div><div class="step-text">Stay calm. Your reaction in the first 5 seconds matters — if you gasp or look horrified, they'll shut down forever.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Thank them for telling you. Mean it.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Ask gently: "Are you okay right now? Is this something that's happening now or has it been a while?"</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">Tell them: "I care about you too much to keep this just between us. I'm going to talk to [medical lead] — not to get you in trouble, but because you deserve real support. I'll tell you exactly what I'm going to say."</div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-text">Go to the cabin nurse immediately after the conversation.</div></div>
+      <div class="section-label">Say this</div>
+      <div class="say">"Thank you for trusting me with that. I'm not going to freak out. I just want to make sure you're okay."</div>
+      <div class="say">"You deserve support from someone who really knows how to help. I'm going to talk to [name] — I'll tell you exactly what I'm going to say first."</div>
+      <div class="section-label">Don't say</div>
+      <div class="dont">"Why would you do that to yourself?" / "Promise me you won't do it again." / "That's really scary." — Don't express horror or extract promises you can't enforce.</div>
+      <div class="danger-note"><strong>Always escalate. Now.</strong> Past or present self-harm always goes to cabin nurse immediately. Not tomorrow. Tonight.</div>
+    </div>
+  </div>
+
+  <!-- S3: Suicidal ideation -->
+  <div class="scenario">
+    <div class="scenario-hdr" onclick="toggleScenario(this)">
+      <div class="scenario-left">
+        <span class="stag stag-red">Crisis</span>
+        <div><div class="scenario-title">"I don't really want to be here anymore" — could mean camp or something darker</div><div class="scenario-quote">"Sometimes I think everyone would be better off without me."</div></div>
+      </div>
+      <span class="chev">▶</span>
+    </div>
+    <div class="scenario-body">
+      <div class="section-label">What's happening</div>
+      <p style="font-size:13px;color:var(--ink-mid);line-height:1.6;margin-bottom:.75rem">Any statement about not wanting to be here, being a burden, or "everyone would be better off without me" must be taken seriously — even if said casually or followed by "I'm fine." These are not just venting. They require a direct response.</p>
+      <div class="section-label">What to do</div>
+      <div class="step"><div class="step-num">1</div><div class="step-text">Ask directly and calmly: <em>"When you say that, are you having thoughts of hurting yourself or not wanting to be alive?"</em> — Direct questions don't plant ideas. They open doors.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Do not leave them alone. Get another adult to stay with them while you contact the medical lead.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Do not promise to keep it secret. Do not minimize. Do not argue.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">Medical lead AND Trip Director immediately. This is not a judgment call.</div></div>
+      <div class="section-label">Say this</div>
+      <div class="say">"I hear you. I'm glad you said that out loud. I need to ask you something directly — are you having thoughts of hurting yourself?"</div>
+      <div class="say">"You matter to me and to this group. I'm not going to leave you alone right now."</div>
+      <div class="section-label">Don't say</div>
+      <div class="dont">"You don't mean that." / "You have so much to live for." / "Think about your family." — These shut conversations down and increase shame.</div>
+      <div class="danger-note"><strong>Non-negotiable. Wake the chain now.</strong> Cabin nurse immediately → APP → Camp Lead. 988 if needed. Crisis Text Line: text HOME to 741741.</div>
+    </div>
+  </div>
+
+  <!-- S4: Panic attack -->
+  <div class="scenario">
+    <div class="scenario-hdr" onclick="toggleScenario(this)">
+      <div class="scenario-left">
+        <span class="stag stag-purple">Anxiety</span>
+        <div><div class="scenario-title">"I'm having a panic attack" — heart racing, can't breathe, overwhelming fear</div><div class="scenario-quote">"I can't breathe. I don't know what's wrong with me."</div></div>
+      </div>
+      <span class="chev">▶</span>
+    </div>
+    <div class="scenario-body">
+      <div class="section-label">What's happening</div>
+      <p style="font-size:13px;color:var(--ink-mid);line-height:1.6;margin-bottom:.75rem">Panic attacks feel like dying but are not medically dangerous on their own. Your calmness is your most powerful tool. They need to borrow your nervous system right now.</p>
+      <div class="section-label">What to do</div>
+      <div class="step"><div class="step-num">1</div><div class="step-text">Get them away from the crowd quietly — not urgently. Don't make it a scene.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Sit with them at their level. Speak slowly and quietly.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text"><strong>5-4-3-2-1 grounding:</strong> "Tell me 5 things you can see right now." Then 4 things to touch, 3 sounds, 2 smells, 1 taste. This works.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Box breathing together out loud:</strong> In 4 counts, hold 4, out 4. Do it with them. Model it.</div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-text">Notify medical team even if it resolves quickly.</div></div>
+      <div class="section-label">Say this</div>
+      <div class="say">"You're safe. I'm right here. This will pass. Let's breathe together."</div>
+      <div class="say">"Can you feel your feet on the ground? Press them down. Good. Stay with me."</div>
+      <div class="section-label">Don't say</div>
+      <div class="dont">"Calm down." / "There's nothing to be scared of." / "Everyone's watching." — These make it worse.</div>
+      <div class="escalate-note"><strong>Escalate if:</strong> Doesn't resolve within 15 min · Chest pain or loss of consciousness · Recurring throughout the trip</div>
+    </div>
+  </div>
+
+  <!-- S5: Abuse disclosure -->
+  <div class="scenario">
+    <div class="scenario-hdr" onclick="toggleScenario(this)">
+      <div class="scenario-left">
+        <span class="stag stag-red">Disclosure</span>
+        <div><div class="scenario-title">"Something happened to me" — abuse, assault, or trauma disclosure</div><div class="scenario-quote">"I've never told anyone this. It was a family member."</div></div>
+      </div>
+      <span class="chev">▶</span>
+    </div>
+    <div class="scenario-body">
+      <div class="section-label">What's happening</div>
+      <p style="font-size:13px;color:var(--ink-mid);line-height:1.6;margin-bottom:.75rem">This teen chose you, right now, to be the first person they've ever told. Your response in the next 30 seconds shapes whether they ever tell anyone again.</p>
+      <div class="section-label">What to do</div>
+      <div class="step"><div class="step-num">1</div><div class="step-text">Don't pepper them with questions. Let them lead. "I'm listening. Take your time."</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Do not ask for details beyond what they offer. Do not ask "why didn't you tell someone sooner?"</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Believe them. Don't say "are you sure?" or "maybe they didn't mean it that way."</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">Say these words exactly: <strong>"What happened to you was not your fault."</strong></div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-text">Tell them you have to share this with the Trip Director — not to get anyone in trouble, but because they deserve real support.</div></div>
+      <div class="section-label">Say this</div>
+      <div class="say">"Thank you for telling me. I believe you. What happened to you was not your fault."</div>
+      <div class="say">"I care about you too much to keep this just between us. I'll tell you exactly what I'm going to do before I do it."</div>
+      <div class="section-label">Don't say</div>
+      <div class="dont">"Are you sure that's what happened?" / "Have you told your parents?" / "I won't tell anyone, I promise." — Never promise confidentiality on abuse.</div>
+      <div class="danger-note"><strong>Mandatory escalation. No exceptions.</strong> Trip Director immediately. Do not investigate. Do not contact the alleged abuser. Listen, support, escalate.</div>
+    </div>
+  </div>
+
+  <!-- S6: Identity -->
+  <div class="scenario">
+    <div class="scenario-hdr" onclick="toggleScenario(this)">
+      <div class="scenario-left">
+        <span class="stag stag-pink">Identity</span>
+        <div><div class="scenario-title">"No one at home knows I'm gay / questioning / trans"</div><div class="scenario-quote">"Can I tell you something? I've been feeling like maybe I'm not… straight?"</div></div>
+      </div>
+      <span class="chev">▶</span>
+    </div>
+    <div class="scenario-body">
+      <div class="section-label">What's happening</div>
+      <p style="font-size:13px;color:var(--ink-mid);line-height:1.6;margin-bottom:.75rem">This teen is testing whether you are a safe person. Your response determines whether they feel accepted or rejected at a formative moment. This is not a problem to solve. It is a person to receive.</p>
+      <div class="section-label">What to do</div>
+      <div class="step"><div class="step-num">1</div><div class="step-text">Receive it warmly and without making it a huge deal in either direction.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Don't ask probing questions, offer theories, or give advice about coming out.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Don't tell anyone else. This is theirs to share on their own terms.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">Follow their lead — if they want to talk more, listen. If they seem relieved and ready to move on, let them.</div></div>
+      <div class="section-label">Say this</div>
+      <div class="say">"Thank you for trusting me. That took courage. You don't have to have it all figured out. You're welcome here exactly as you are."</div>
+      <div class="say">"That's yours to share on your own terms. I'm not going to say anything to anyone."</div>
+      <div class="section-label">Don't say</div>
+      <div class="dont">"Are you sure?" / "It might just be a phase." / "You should tell your parents." — These signal unsafety and can cause real harm.</div>
+      <div class="escalate-note"><strong>Escalate if:</strong> Teen feels unsafe at home because of this · Shows signs of depression or self-harm connected to identity · Expresses hopelessness. The identity disclosure itself is NOT an escalation — distress connected to it is.</div>
+    </div>
+  </div>
+
+  <!-- S7: Grief -->
+  <div class="scenario">
+    <div class="scenario-hdr" onclick="toggleScenario(this)">
+      <div class="scenario-left">
+        <span class="stag stag-blue">Grief</span>
+        <div><div class="scenario-title">"Someone I loved just died"</div><div class="scenario-quote">"My grandpa died two weeks ago. I keep going numb sometimes."</div></div>
+      </div>
+      <span class="chev">▶</span>
+    </div>
+    <div class="scenario-body">
+      <div class="section-label">What's happening</div>
+      <p style="font-size:13px;color:var(--ink-mid);line-height:1.6;margin-bottom:.75rem">Two weeks is nothing. Grief is not linear and doesn't follow a timetable. A teen carrying fresh loss needs acknowledgment, not solutions or timelines.</p>
+      <div class="section-label">What to do</div>
+      <div class="step"><div class="step-num">1</div><div class="step-text">Ask: "Do you want to talk about them, or would it help to just have someone sit with you?"</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">If they want to talk, ask "what were they like?" — not "how did they die?"</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Normalize numbness — it's part of grief, not a sign something is wrong.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">Check in quietly each day. Grief hits unexpectedly — a song, a smell, a campfire moment.</div></div>
+      <div class="section-label">Say this</div>
+      <div class="say">"I'm so sorry. Tell me about them — what should I know about your grandpa?"</div>
+      <div class="say">"The numbness makes complete sense. Grief comes in waves. You don't have to be okay right now."</div>
+      <div class="section-label">Don't say</div>
+      <div class="dont">"They're in a better place." / "At least you had them for so long." / "You need to stay strong." — Well-meaning but deeply unhelpful.</div>
+      <div class="escalate-note"><strong>Escalate if:</strong> Teen becomes unable to function · Expresses they should have died too · Stops eating or sleeping for more than 24 hours</div>
+    </div>
+  </div>
+
+  <!-- S8: Isolation -->
+  <div class="scenario">
+    <div class="scenario-hdr" onclick="toggleScenario(this)">
+      <div class="scenario-left">
+        <span class="stag stag-green">Isolation</span>
+        <div><div class="scenario-title">The teen who won't engage — says "I'm fine" but clearly isn't</div><div class="scenario-quote">Always on the edge of the group. Hasn't laughed once. Says they're fine every time you ask.</div></div>
+      </div>
+      <span class="chev">▶</span>
+    </div>
+    <div class="scenario-body">
+      <div class="section-label">What's happening</div>
+      <p style="font-size:13px;color:var(--ink-mid);line-height:1.6;margin-bottom:.75rem">Social withdrawal is one of the clearest signals of depression or anxiety. "I'm fine" from a teen who isn't engaging is almost never fine. Don't accept it as an answer and move on.</p>
+      <div class="section-label">What to do</div>
+      <div class="step"><div class="step-num">1</div><div class="step-text">Don't force group participation. Find a low-stakes side-by-side moment — walking together, sitting nearby at a meal.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Try: "Hey, I've noticed you seem a little quieter than most. That's totally okay — but I wanted to check in. How are you <em>actually</em> doing?"</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Use the "connect through action" approach — teens talk more easily while doing something. Walk with them. Have a task together.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">Flag to Trip Director if isolation persists more than a day.</div></div>
+      <div class="section-label">Say this</div>
+      <div class="say">"You don't have to be 'on' all the time here. But I want you to know I see you, and I'm glad you're here."</div>
+      <div class="say">"Is there something that would make this weekend feel better for you? What do you actually need right now?"</div>
+      <div class="section-label">Don't say</div>
+      <div class="dont">"You should try to join in more." / "Everyone else is having fun." — These increase shame and isolation.</div>
+      <div class="escalate-note"><strong>Escalate if:</strong> Not eating for more than one meal · Crying alone · Still fully isolated after 24 hours of gentle outreach</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+  PAGE 3: WHAT TO SAY
+════════════════════════════════════════ -->
+<div class="page" id="page-say">
+  <div class="page-title">What to Say</div>
+  <div class="page-sub">Verified phrases from the MESH booklet — tested language that actually works when a teen shares something hard.</div>
+
+  <div class="section-label">Lead with these — always</div>
+  <div class="say">"Thank you for trusting me enough to tell me."</div>
+  <div class="say">"I'm glad you told me."</div>
+  <div class="say">"I'm listening. Take your time."</div>
+  <div class="say">"I'm here with you."</div>
+  <div class="say">"I can't imagine how you're feeling, but I want to help in any way I can."</div>
+  <div class="say">"You're not alone."</div>
+  <div class="say">"It must be very difficult to be in this situation."</div>
+  <div class="say">"I admire the courage you showed by telling me."</div>
+  <div class="say">"What has helped you feel better in the past?"</div>
+  <div class="say">"I don't know what to say but I want you to know I am here for you."</div>
+  <div class="say">"I'm sorry you're feeling this way."</div>
+  <div class="say">"I'm glad you told me. I will do what I can to help you."</div>
+
+  <div class="section-label">Never say these</div>
+  <div class="dont">"Things will get better." — You don't know that, and it minimizes right now.</div>
+  <div class="dont">"Cheer up!" — Invalidates. Makes them feel their feelings are wrong.</div>
+  <div class="dont">"There are people in much worse situations." — Comparison shames, it doesn't help.</div>
+  <div class="dont">"Try not to be so negative." — Their feelings are not a character flaw.</div>
+  <div class="dont">"I promise everything will be okay." — You can't promise this. Breaking it destroys trust.</div>
+  <div class="dont">"Why didn't you tell someone sooner?" — Adds guilt to an already hard moment.</div>
+
+  <div class="alert alert-amber" style="margin-top:1.25rem"><strong>Silence is okay.</strong> You do not need to fill every pause. The MESH booklet says it directly: be prepared to sit in silence, listen, and not offer advice. People need to feel heard and validated. Don't focus on the fix. Be present and available. Sitting quietly with someone who is hurting is one of the most powerful things you can do.</div>
+
+  <div class="section-label">When you're reflecting back what they said</div>
+  <div class="say">"It sounds like you're feeling really overwhelmed right now. Is that right?"</div>
+  <div class="say">"So what I'm hearing is… [repeat what they said in your own words]. Did I get that right?"</div>
+  <div class="say">"Can you tell me more about what happened?"</div>
+  <div class="say">"What do you need from me right now — do you want to talk, or do you just want someone here?"</div>
+</div>
+
+<!-- ════════════════════════════════════════
+  PAGE 4: 1AM RULE / DECISION TREE
+════════════════════════════════════════ -->
+<div class="page" id="page-night">
+  <div class="page-title">The 1AM Rule</div>
+  <div class="page-sub">Disclosures often happen after dark — at campfire, in the cabin, on the walk back. Here's how to decide: wake the chain now, or wait until morning?</div>
+
+  <div class="alert alert-red"><strong>Default rule:</strong> When in doubt — wake them. You will never be in trouble for getting someone help too soon. You might be in serious trouble for waiting too long.</div>
+
+  <div class="alert alert-blue"><strong>Escalation chain:</strong> YOU → CABIN NURSE (boys cabin / girls cabin) → APP (Erica) → APP decides whether to contact Camp Lead (Michele). Response team beyond that: Chelsea, Christina, Edwin. Camp Lead is contacted at that point — not before, unless it's a life emergency.</div>
+
+  <div class="section-label">Decision tree — use this at 1AM</div>
+  <div class="dtree">
+
+    <div class="dt-node dt-q">Is there immediate risk to this teen's safety or someone else's?</div>
+    <div class="dt-branch">
+      <div class="dt-yes">✓ YES — or I'm not sure</div>
+      <div class="dt-no">✗ NO — I'm confident</div>
+    </div>
+    <div class="dt-branch">
+      <div class="dt-action wake">
+        <strong>WAKE NOW.</strong> Do not wait.<br><br>
+        Stay with the teen. Get another adult if you can.<br>
+        Wake your <strong>Cabin Nurse first</strong>.<br>
+        Text: "Need support — [first name] — [location] — [one sentence]"<br>
+        Nurse wakes APP if needed → APP contacts Camp Lead.<br>
+        If life-threatening: 911 first, then chain.
+      </div>
+      <div class="dt-action" style="border-left:4px solid var(--sky)">
+        Ask yourself these four questions ↓
+      </div>
+    </div>
+
+    <div class="dt-connector">▼ If NO immediate risk ▼</div>
+
+    <div class="dt-node dt-q">Did they disclose self-harm (past or present), abuse, or suicidal thoughts?</div>
+    <div class="dt-branch">
+      <div class="dt-yes">✓ YES — any of these</div>
+      <div class="dt-no">✗ NO</div>
+    </div>
+    <div class="dt-branch">
+      <div class="dt-action wake">
+        <strong>WAKE NOW.</strong><br><br>
+        These never wait until morning. Self-harm, abuse disclosures, and suicidal ideation — even historical — require same-night notification.<br><br>
+        Stay with teen. Wake cabin nurse. Nurse escalates to APP. APP contacts Camp Lead.
+      </div>
+      <div class="dt-action" style="border-left:4px solid var(--sky)">Continue ↓</div>
+    </div>
+
+    <div class="dt-connector">▼ Still NO ▼</div>
+
+    <div class="dt-node dt-q">Are they in acute emotional distress right now — inconsolable, panicking, or dissociating — and it's not resolving?</div>
+    <div class="dt-branch">
+      <div class="dt-yes">✓ YES — ongoing, not resolving</div>
+      <div class="dt-no">✗ NO — they've calmed somewhat</div>
+    </div>
+    <div class="dt-branch">
+      <div class="dt-action wake">
+        <strong>WAKE NOW.</strong><br><br>
+        If acute distress is not resolving within 15–20 minutes, you need backup. Wake cabin nurse. Text: "Teen in distress, needs support, [location]." Nurse escalates if needed.
+      </div>
+      <div class="dt-action" style="border-left:4px solid var(--sky)">Continue ↓</div>
+    </div>
+
+    <div class="dt-connector">▼ Still NO ▼</div>
+
+    <div class="dt-node dt-q">Is this something that could get worse overnight without adult awareness?</div>
+    <div class="dt-branch">
+      <div class="dt-yes">✓ YES or unsure</div>
+      <div class="dt-no">✗ NO — I'm confident they're stable</div>
+    </div>
+    <div class="dt-branch">
+      <div class="dt-action wake">
+        <strong>Text the Trip Director now.</strong> You don't need to wake them with a call — a text is fine for non-emergency situations that need morning action. "Heads up — [teen first name] — shared something tonight I want to loop you in on in the morning. Teen is okay right now. Want to debrief at breakfast."
+      </div>
+      <div class="dt-action monitor">
+        <strong>Monitor + document + tell the Trip Director at breakfast.</strong><br><br>
+        Write down: what they said, time, how they seemed when you left. Don't rely on memory. This teen stays on your radar for the rest of the trip. Check in first thing in the morning.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-label" style="margin-top:1.5rem">What to say when you wake your cabin nurse at 1AM</div>
+  <div class="say">"Hey, I need you — [teen's first name] just told me [one sentence]. They're [stable / in distress]. I'm with them in [location]."</div>
+  <div class="say">That's all you need. One sentence. The nurse takes it from there — and makes the call on whether to wake the APP.</div>
+
+  <div class="alert alert-green" style="margin-top:1rem"><strong>After any late-night conversation — take care of yourself too.</strong> Write down what happened while it's fresh. If it's sitting heavy on you, text the Trip Director: "Had a hard conversation tonight. I'm okay but I want to debrief in the morning." You're allowed to need support too.</div>
+</div>
+
+<!-- ════════════════════════════════════════
+  PAGE 5: YOUR EXPERIENCE
+════════════════════════════════════════ -->
+<div class="page" id="page-experience">
+  <div class="page-title">Your Experience</div>
+  <div class="page-sub">You've been in the cabin at 1AM. You've been the one a teen chose. What's actually happened — and what's actually worked? Share it here.</div>
+
+  <div class="alert alert-blue"><strong>This is the most valuable part of this session.</strong> The people in this room have real experience that no training manual can replicate. What have you actually seen, what worked, what didn't? Add it below — we'll build on it together.</div>
+
+  <div class="section-label">Tap a prompt to add your experience</div>
+  <div class="prompt-chips">
+    <div class="chip" onclick="setPrompt('A teen disclosed something hard to me at camp and what I did was...')">A teen disclosed something hard</div>
+    <div class="chip" onclick="setPrompt('The hardest situation I\'ve faced as a counselor was...')">Hardest situation I've faced</div>
+    <div class="chip" onclick="setPrompt('Something I wish I\'d known before my first summer as a counselor...')">What I wish I\'d known</div>
+    <div class="chip" onclick="setPrompt('The thing that actually helped a struggling teen was...')">What actually helped</div>
+    <div class="chip" onclick="setPrompt('A mistake I made and what I learned from it...')">A mistake I made</div>
+    <div class="chip" onclick="setPrompt('At 1AM when a teen came to me, what I did was...')">The 1AM moment</div>
+    <div class="chip" onclick="setPrompt('Something about burn survivors specifically that counselors should know...')">Burn survivor insight</div>
+  </div>
+
+  <div class="input-area">
+    <div class="input-label">Share your experience (anonymous — just for this session)</div>
+    <textarea id="exp-input" placeholder="Type here or tap a prompt above..."></textarea>
+    <br>
+    <button class="add-btn" onclick="addResponse()">Add to our shared learning ↗</button>
+  </div>
+
+  <div class="responses" id="responses">
+    <!-- responses appear here -->
+  </div>
+
+  <div class="section-label" style="margin-top:1.5rem">From the research — what teens actually bring to camp</div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Most common disclosures</div>
+      <div class="card-body">Family breakdown and divorce · Depression and anxiety · Grief and loss · Self-harm (often described as "in the past") · Abuse disclosures · Eating concerns · Identity questions · Social isolation · Trauma</div>
+    </div>
+    <div class="card">
+      <div class="card-title">When teens open up</div>
+      <div class="card-body">After dark — campfire, late cabin talk, walks back from the bathroom. During side-by-side activities, not face-to-face conversations. When they've spent 24–48 hours deciding if you're safe. Often suddenly, with no warning.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+  PAGE 6: TIMER
+════════════════════════════════════════ -->
+<div class="page" id="page-timer">
+  <div class="page-title">Orientation Timer</div>
+  <div class="page-sub">5–10 minute MESH overview. Use this to keep on track during your counselor brief.</div>
+
+  <div class="timer-bar">
+    <div>
+      <div class="timer-display" id="timer-display">10:00</div>
+      <div class="timer-label" id="timer-label">Ready to start</div>
+    </div>
+    <div class="timer-btns">
+      <button class="t-btn" id="btn-start" onclick="startTimer()">▶ Start</button>
+      <button class="t-btn" onclick="resetTimer(10)">10 min</button>
+      <button class="t-btn" onclick="resetTimer(7)">7 min</button>
+      <button class="t-btn" onclick="resetTimer(5)">5 min</button>
+    </div>
+  </div>
+
+  <div class="section-label">Suggested 10-minute outline</div>
+  <div class="grid-2">
+    <div class="card"><div class="card-title" style="color:var(--forest)">0:00 – 1:30 · Foundation</div><div class="card-body">Your job is not to be their therapist. Three rules: don't fix it, can't promise secrecy, don't handle it alone. MESH framework quick overview.</div></div>
+    <div class="card"><div class="card-title" style="color:var(--forest)">1:30 – 4:00 · Two scenarios</div><div class="card-body">Walk through the self-harm scenario and the isolation scenario. These are the most common. Ask for reactions.</div></div>
+    <div class="card"><div class="card-title" style="color:var(--forest)">4:00 – 6:00 · What to say</div><div class="card-body">The MESH phrases. Practice saying "What happened to you was not your fault" out loud. Awkward but important.</div></div>
+    <div class="card"><div class="card-title" style="color:var(--forest)">6:00 – 7:30 · 1AM rule</div><div class="card-body">Walk through the decision tree. Make sure everyone knows: when in doubt, wake the chain. Text the medical lead first.</div></div>
+    <div class="card"><div class="card-title" style="color:var(--forest)">7:30 – 9:00 · Your experience</div><div class="card-body">Open the floor. What have YOU seen? What worked? What didn't? This is the most valuable part of the session.</div></div>
+    <div class="card"><div class="card-title" style="color:var(--forest)">9:00 – 10:00 · Close</div><div class="card-body">You are enough. You don't have to be perfect. You just have to be present, honest, and willing to get help. That's what these teens need.</div></div>
+  </div>
+
+  <div class="alert alert-green" style="margin-top:1rem"><strong>Closing line for orientation:</strong> "The teen who comes to you at 1AM has decided you are the safest person in their world right now. That's an honor. You don't have to have all the answers. You just have to stay."</div>
+</div>
+
+<script>
+// ── PAGE NAV ──────────────────────────────────────────
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ── SCENARIOS ────────────────────────────────────────
+function toggleScenario(hdr) {
+  const body = hdr.nextElementSibling;
+  const chev = hdr.querySelector('.chev');
+  const isOpen = body.classList.contains('open');
+  document.querySelectorAll('.scenario-body').forEach(b => b.classList.remove('open'));
+  document.querySelectorAll('.chev').forEach(c => c.classList.remove('open'));
+  if (!isOpen) { body.classList.add('open'); chev.classList.add('open'); }
+}
+
+// ── EXPERIENCE INPUT ──────────────────────────────────
+function setPrompt(text) {
+  document.getElementById('exp-input').value = text;
+  document.getElementById('exp-input').focus();
+}
+
+function addResponse() {
+  const input = document.getElementById('exp-input');
+  const val = input.value.trim();
+  if (!val) return;
+  const container = document.getElementById('responses');
+  const item = document.createElement('div');
+  item.className = 'response-item';
+  item.innerHTML = `<span>${val}</span><button class="response-del" onclick="this.parentElement.remove()">×</button>`;
+  container.appendChild(item);
+  input.value = '';
+  container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ── TIMER ─────────────────────────────────────────────
+let timerInterval = null;
+let totalSeconds = 600;
+let running = false;
+
+function formatTime(s) {
+  const m = Math.floor(s / 60);
+  const sec = s % 60;
+  return `${m}:${sec.toString().padStart(2, '0')}`;
+}
+
+function updateTimerDisplay() {
+  const el = document.getElementById('timer-display');
+  const label = document.getElementById('timer-label');
+  el.textContent = formatTime(totalSeconds);
+  el.className = 'timer-display';
+  if (totalSeconds <= 60) { el.classList.add('over'); label.textContent = 'Almost out of time!'; }
+  else if (totalSeconds <= 120) { el.classList.add('warn'); label.textContent = '2 minutes left'; }
+  else { label.textContent = running ? 'Running...' : 'Ready to start'; }
+}
+
+function startTimer() {
+  if (running) {
+    clearInterval(timerInterval);
+    running = false;
+    document.getElementById('btn-start').textContent = '▶ Start';
+    document.getElementById('timer-label').textContent = 'Paused';
+  } else {
+    running = true;
+    document.getElementById('btn-start').textContent = '⏸ Pause';
+    timerInterval = setInterval(() => {
+      if (totalSeconds > 0) { totalSeconds--; updateTimerDisplay(); }
+      else { clearInterval(timerInterval); running = false; document.getElementById('btn-start').textContent = '▶ Start'; document.getElementById('timer-display').textContent = "Done!"; document.getElementById('timer-label').textContent = 'Time\'s up'; }
+    }, 1000);
+  }
+}
+
+function resetTimer(minutes) {
+  clearInterval(timerInterval);
+  running = false;
+  totalSeconds = minutes * 60;
+  document.getElementById('btn-start').textContent = '▶ Start';
+  updateTimerDisplay();
+}
+
+updateTimerDisplay();
+</script>
+</body>
+</html>
